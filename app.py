@@ -7,7 +7,7 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("DATABASE_PATH", os.path.join(APP_DIR, "rihan_panel.db"))
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "rihan")
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "RIHAN")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "ChangeThisPassword123!")
 
 def db():
