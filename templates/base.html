@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1a"><title>RIHAN SUPER PANEL</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="ambient a1"></div><div class="ambient a2"></div>
+{% if session.get('logged_in') %}
+<div class="shell"><aside class="sidebar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">R</span><span>RIHAN <small>SUPER PANEL</small></span></a><nav>
+<a class="{{ 'active' if page=='dashboard' else '' }}" href="{{ url_for('index') }}">▦ <span>Dashboard</span></a>
+<a class="{{ 'active' if page=='tasks' else '' }}" href="{{ url_for('tasks_page') }}">✓ <span>Tasks</span></a>
+<a class="{{ 'active' if page=='notes' else '' }}" href="{{ url_for('notes_page') }}">▤ <span>Notes</span></a>
+<a class="{{ 'active' if page=='links' else '' }}" href="{{ url_for('links_page') }}">↗ <span>Links</span></a>
+<a class="{{ 'active' if page=='tools' else '' }}" href="{{ url_for('tools_page') }}">⌘ <span>Developer Tools</span></a>
+</nav><div class="side-bottom"><div class="online"><i></i> SYSTEM ONLINE</div><form method="post" action="{{ url_for('logout') }}"><button class="logout">↪ Sign out</button></form></div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">PERSONAL CONTROL CENTER</div><div class="top-title">Welcome back, {{ session.get('username','RIHAN') }}</div></div><div class="avatar">R</div></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer>RIHAN SUPER ALL-IN-ONE <span>•</span> Built for your workflow</footer></main></div>
+{% else %}{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="login-flashes">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block auth %}{% endblock %}{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
