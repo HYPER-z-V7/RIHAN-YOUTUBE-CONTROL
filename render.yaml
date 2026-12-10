@@ -12,6 +12,6 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ADMIN_USERNAME
-        value: rihan
+        value: RIHAN
       - key: ADMIN_PASSWORD
         sync: false
