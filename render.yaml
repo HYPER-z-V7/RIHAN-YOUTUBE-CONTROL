@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rihan-super-panel
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: rihan
+      - key: ADMIN_PASSWORD
+        sync: false
